@@ -970,3 +970,52 @@ ol {
     animation: none;
   }
 }
+
+/* ---------------- BibTeX ---------------- */
+
+.bib-toggle,
+.bib-copy {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.bib-toggle:hover,
+.bib-copy:hover,
+.bib-toggle[aria-expanded="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.bib {
+  position: relative;
+  margin-top: 0.9rem;
+  max-width: 48em;
+  background: var(--paper-deep);
+  border-left: 2px solid var(--accent);
+}
+
+.bib pre {
+  margin: 0;
+  padding: 2.9rem 1.1rem 1rem;
+  overflow-x: auto;
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.bib-copy {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  background: var(--paper);
+}
