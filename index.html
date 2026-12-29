@@ -87,7 +87,7 @@
       </div>
 
       <figure class="plan frame" aria-hidden="true">
-        <svg id="plan-svg" viewBox="0 0 1200 220"></svg>
+        <svg id="plan-svg" viewBox="0 0 1200 110"></svg>
         <figcaption class="mono"><span>μ</span> source &nbsp;→&nbsp; <span>ν</span> target &nbsp;·&nbsp; a balanced transport plan</figcaption>
       </figure>
     </section>
@@ -109,9 +109,10 @@
             <div class="pub-body">
               <h3>Adapt Part of the Way: Class Text as a Prior for Few-Shot Self-Supervised Vision Models</h3>
               <p class="authors"><strong>Daniel Shalam</strong>, Simon Korman</p>
-              <p class="summary">Gives self-supervised vision encoders, which have no text tower, the use of class names: a separate text encoder&rsquo;s class embeddings are aligned into the visual space and transported only part of the way toward the support. +10.0 points over a DINOv3 linear probe at 1-shot on ImageNet, with no validation labels used.</p>
+              <p class="summary">With one labeled image per class, class names take a frozen DINOv3 from 47.5% (linear probe) to 57.4% on ImageNet. TAP aligns names from a separate text encoder to the visual space, then moves images toward their names, and names toward their images, only part of the way. No validation labels needed.</p>
               <p class="pub-links">
                 <a href="https://github.com/DanielShalam/TAP" target="_blank" rel="noreferrer">Code <span aria-hidden="true">↗</span></a>
+                <a href="assets/TAP_workflow.png" target="_blank" rel="noreferrer">Full figure <span aria-hidden="true">↗</span></a>
                 <button class="bib-toggle" type="button" aria-expanded="false" aria-controls="bib-6">BibTeX</button>
               </p>
               <div class="bib" id="bib-6" hidden>
@@ -125,7 +126,9 @@
               </div>
             </div>
             <figure class="pub-fig">
-              <a href="assets/TAP_workflow.png" target="_blank" rel="noreferrer" aria-label="Open the full TAP workflow figure"><img src="assets/TAP_workflow.webp" width="1400" height="709" loading="lazy" decoding="async" alt="TAP workflow: class names are aligned to the visual space, a small map is trained on the support images, and at inference the query and the class names each move part of the way" /></a>
+              <button class="fig-video" type="button" aria-label="Pause the TAP animation">
+                <video src="assets/TAP_animation.mp4" poster="assets/TAP_animation.webp" width="720" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Animation of TAP: class names rotate into the visual space, a map is learned from images to their names, then a new beagle photo and the names each move part of the way and the closest name is picked"></video>
+              </button>
             </figure>
           </li>
 
@@ -331,11 +334,11 @@
       var NS = 'http://www.w3.org/2000/svg';
       var seed = 7;
       function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-      var n = 26, W = 1200, H = 220, src = [], tgt = [];
+      var n = 26, W = 1200, H = 110, src = [], tgt = [];
       for (var i = 0; i < n; i++) {
         // source: a tight cluster; target: spread wide, so the plan fans out
-        src.push({ x: 90 + rand() * 230, y: 62 + (i + rand() * 0.9) * 96 / n });
-        tgt.push({ x: 860 + rand() * 280, y: 10 + (i + rand() * 0.9) * (H - 20) / n });
+        src.push({ x: 90 + rand() * 230, y: 30 + (i + rand() * 0.9) * 50 / n });
+        tgt.push({ x: 860 + rand() * 280, y: 6 + (i + rand() * 0.9) * (H - 12) / n });
       }
       var frag = document.createDocumentFragment();
       for (var k = 0; k < n; k++) {
@@ -364,6 +367,17 @@
       });
       svg.appendChild(frag);
     })();
+  </script>
+  <script>
+    // Figure video: click to pause or play; starts paused when reduced motion is requested
+    document.querySelectorAll('.fig-video').forEach(function (btn) {
+      var v = btn.querySelector('video');
+      function sync() { btn.setAttribute('aria-label', (v.paused ? 'Play' : 'Pause') + ' the TAP animation'); btn.classList.toggle('is-paused', v.paused); }
+      v.addEventListener('play', sync); v.addEventListener('pause', sync);
+      btn.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+      sync();
+    });
   </script>
   <script>
     // BibTeX: toggle panel, copy to clipboard
