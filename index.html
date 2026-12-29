@@ -111,6 +111,7 @@
               <p class="authors"><strong>Daniel Shalam</strong>, Simon Korman</p>
               <p class="summary">Gives self-supervised vision encoders, which have no text tower, the use of class names: a separate text encoder&rsquo;s class embeddings are aligned into the visual space and transported only part of the way toward the support. +10.0 points over a DINOv3 linear probe at 1-shot on ImageNet, with no validation labels used.</p>
               <p class="pub-links">
+                <a href="https://github.com/DanielShalam/TAP" target="_blank" rel="noreferrer">Code <span aria-hidden="true">↗</span></a>
                 <button class="bib-toggle" type="button" aria-expanded="false" aria-controls="bib-6">BibTeX</button>
               </p>
               <div class="bib" id="bib-6" hidden>
@@ -124,7 +125,7 @@
               </div>
             </div>
             <figure class="pub-fig">
-              <a href="assets/TAP_workflow.png" target="_blank" rel="noreferrer" aria-label="Open the full TAP workflow figure"><img src="assets/TAP_workflow.webp" width="1100" height="556" loading="lazy" decoding="async" alt="TAP workflow: class-name embeddings aligned into a self-supervised visual space and partially transported toward class support means" /></a>
+              <a href="assets/TAP_workflow.png" target="_blank" rel="noreferrer" aria-label="Open the full TAP workflow figure"><img src="assets/TAP_workflow.webp" width="1400" height="709" loading="lazy" decoding="async" alt="TAP workflow: class names are aligned to the visual space, a small map is trained on the support images, and at inference the query and the class names each move part of the way" /></a>
             </figure>
           </li>
 
