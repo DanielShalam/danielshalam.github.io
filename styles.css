@@ -649,8 +649,18 @@ ol {
   width: 100%;
   padding: 0;
   background: #fffdf8;
-  border: 1px solid var(--rule-soft);
+  border: 0;
   cursor: pointer;
+}
+
+/* Frame drawn over the video, so rounding cannot hide an edge */
+.fig-video::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 1px solid var(--rule-soft);
+  pointer-events: none;
 }
 
 .fig-video video {
